@@ -1,0 +1,49 @@
+.hud-overlay {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  min-width: 220px;
+  background: rgba(13, 17, 23, 0.88);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  padding: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-primary);
+  pointer-events: none;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+.hud-title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--accent-blue);
+  margin-bottom: var(--space-1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 1px 0;
+  gap: var(--space-3);
+}
+
+.hud-label {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.hud-value {
+  color: var(--text-primary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hud-divider {
+  height: 1px;
+  background: var(--border-muted);
+  margin: var(--space-1) 0;
+}

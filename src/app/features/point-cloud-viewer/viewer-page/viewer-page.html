@@ -1,0 +1,15 @@
+<div class="viewer-layout">
+  <app-toolbar class="toolbar-area" />
+
+  @if (state.leftPanelVisible()) {
+    <app-left-panel class="left-panel-area" />
+  }
+
+  <app-canvas-viewport class="canvas-area" />
+
+  @if (state.rightPanelVisible()) {
+    <app-right-panel class="right-panel-area" />
+  }
+
+  <app-status-bar class="status-bar-area" />
+</div>

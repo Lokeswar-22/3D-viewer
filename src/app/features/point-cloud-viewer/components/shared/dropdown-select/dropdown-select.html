@@ -1,0 +1,8 @@
+<div class="dropdown-control">
+  <label class="dropdown-label">{{ label() }}</label>
+  <select class="dropdown-select" [value]="value()" (change)="onSelectionChange($event)">
+    @for (option of options(); track option.value) {
+      <option [value]="option.value" [selected]="option.value === value()">{{ option.label }}</option>
+    }
+  </select>
+</div>

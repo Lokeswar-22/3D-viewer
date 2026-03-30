@@ -1,0 +1,42 @@
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  line-height: 1;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+
+  &:hover {
+    background: var(--interactive-hover);
+    color: var(--text-primary);
+  }
+
+  &:active {
+    background: var(--interactive-active);
+  }
+
+  &.active {
+    background: var(--interactive-hover);
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--accent-blue);
+    outline-offset: -1px;
+  }
+}
+
+.icon-text {
+  font-size: 14px;
+  line-height: 1;
+}

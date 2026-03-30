@@ -1,0 +1,6 @@
+<div class="toggle-control" (click)="toggle()" (keydown.enter)="toggle()" (keydown.space)="toggle(); $event.preventDefault()" tabindex="0" role="switch" [attr.aria-checked]="checked()">
+  <span class="toggle-label">{{ label() }}</span>
+  <span class="toggle-track" [class.on]="checked()">
+    <span class="toggle-thumb"></span>
+  </span>
+</div>

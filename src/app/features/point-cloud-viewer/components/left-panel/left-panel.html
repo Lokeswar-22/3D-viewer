@@ -1,0 +1,92 @@
+<div class="panel-container">
+  <div class="panel-header">
+    <span>Settings</span>
+    <button class="refresh-button" (click)="onResetView()" title="Reset View">&#8635;</button>
+  </div>
+
+  <div class="panel-content">
+    <app-collapsible-section title="Dataset">
+      <div class="info-row">
+        <span class="info-label">Name</span>
+        <span class="info-value">{{ state.datasetName() || 'No dataset' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Points</span>
+        <span class="info-value mono">{{ formatPoints(state.totalPoints()) }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Depth</span>
+        <span class="info-value mono">{{ state.hierarchyDepth() }}</span>
+      </div>
+    </app-collapsible-section>
+
+    <app-collapsible-section title="Point Rendering">
+      <app-slider-control
+        label="Point Size"
+        [min]="0.00001"
+        [max]="5"
+        [step]="0.00001"
+        [(value)]="state.pointSize"
+      />
+      <app-toggle-switch
+        label="Size Attenuation"
+        [(checked)]="state.pointSizeAttenuation"
+      />
+    </app-collapsible-section>
+
+    <app-collapsible-section title="Point Budget">
+      <app-slider-control
+        label="Budget"
+        [min]="100000"
+        [max]="10000000"
+        [step]="100000"
+        [(value)]="state.pointBudget"
+      />
+    </app-collapsible-section>
+
+    <app-collapsible-section title="LOD Quality">
+      <app-slider-control
+        label="SSE Threshold"
+        [min]="0.1"
+        [max]="5.0"
+        [step]="0.1"
+        [(value)]="state.sseThreshold"
+      />
+    </app-collapsible-section>
+
+    <app-collapsible-section title="Eye-Dome Lighting">
+      <app-toggle-switch
+        label="EDL Enabled"
+        [(checked)]="state.edlEnabled"
+      />
+      @if (state.edlEnabled()) {
+        <app-slider-control
+          label="Strength"
+          [min]="0.1"
+          [max]="5.0"
+          [step]="0.1"
+          [(value)]="state.edlStrength"
+        />
+        <app-slider-control
+          label="Radius"
+          [min]="0.5"
+          [max]="5.0"
+          [step]="0.1"
+          [(value)]="state.edlRadius"
+        />
+      }
+    </app-collapsible-section>
+
+    <app-collapsible-section title="Display">
+      <div class="color-row">
+        <span class="info-label">Background</span>
+        <input
+          type="color"
+          class="color-input"
+          [value]="state.backgroundColor()"
+          (input)="onBackgroundColorChange($event)"
+        />
+      </div>
+    </app-collapsible-section>
+  </div>
+</div>

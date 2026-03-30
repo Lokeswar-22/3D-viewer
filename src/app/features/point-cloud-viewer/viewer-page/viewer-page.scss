@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.viewer-layout {
+  display: grid;
+  grid-template-areas:
+    'toolbar toolbar toolbar'
+    'left canvas right'
+    'status status status';
+  grid-template-rows: var(--toolbar-height) 1fr var(--status-bar-height);
+  grid-template-columns: auto 1fr auto;
+  height: 100%;
+  background: var(--surface-base);
+}
+
+.toolbar-area {
+  grid-area: toolbar;
+}
+
+.left-panel-area {
+  grid-area: left;
+  width: var(--left-panel-width);
+}
+
+.canvas-area {
+  grid-area: canvas;
+  min-width: 0;
+  min-height: 0;
+}
+
+.right-panel-area {
+  grid-area: right;
+  width: var(--right-panel-width);
+}
+
+.status-bar-area {
+  grid-area: status;
+}

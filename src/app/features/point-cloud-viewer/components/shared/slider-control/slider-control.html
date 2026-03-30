@@ -1,0 +1,27 @@
+<div class="slider-control">
+  <div class="slider-header">
+    <label class="slider-label">{{ label() }}</label>
+    @if (editing()) {
+      <input
+        class="slider-edit-input"
+        type="text"
+        [value]="editText()"
+        (input)="onEditInput($event)"
+        (blur)="commitEdit()"
+        (keydown)="onEditKeydown($event)"
+        autofocus
+      />
+    } @else {
+      <span class="slider-value" (click)="startEditing()" title="Click to type a value">{{ displayValue() }}</span>
+    }
+  </div>
+  <input
+    type="range"
+    class="slider-input"
+    [min]="min()"
+    [max]="max()"
+    [step]="step()"
+    [value]="value()"
+    (input)="onSliderInput($event)"
+  />
+</div>

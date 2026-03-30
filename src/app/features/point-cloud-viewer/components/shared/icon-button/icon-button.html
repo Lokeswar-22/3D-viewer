@@ -1,0 +1,9 @@
+<button
+  class="icon-btn"
+  [class.active]="active()"
+  [title]="tooltip()"
+  (click)="onClick()"
+  type="button"
+>
+  <span class="icon-text">{{ icon() }}</span>
+</button>

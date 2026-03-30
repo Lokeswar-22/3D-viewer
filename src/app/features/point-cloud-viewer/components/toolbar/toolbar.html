@@ -1,0 +1,69 @@
+<div class="toolbar">
+  <div class="toolbar-group toolbar-upload">
+    <input
+      #fileInput
+      type="file"
+      accept=".las,.ply,.xyz,.txt,.pts,.rcp,.rcs"
+      class="file-input-hidden"
+      (change)="onFileSelected($event)"
+    />
+    @if (state.isLoadingFile()) {
+      <span class="loading-indicator">Loading...</span>
+    } @else {
+      <button class="upload-button" (click)="onUploadClick()" title="Open point cloud file">
+        <span class="upload-icon">\u2191</span>
+        Open
+      </button>
+    }
+  </div>
+
+  <div class="toolbar-separator"></div>
+
+  <div class="toolbar-group">
+    <app-dropdown-select
+      label="Color"
+      [options]="colorModeOptions"
+      [(value)]="state.colorMode"
+    />
+  </div>
+
+  <div class="toolbar-group">
+    <app-slider-control
+      label="Size"
+      [min]="0.00001"
+      [max]="5"
+      [step]="0.00001"
+      [(value)]="state.pointSize"
+    />
+  </div>
+
+  <div class="toolbar-group">
+    <app-dropdown-select
+      label="Shape"
+      [options]="pointShapeOptions"
+      [(value)]="state.pointShape"
+    />
+  </div>
+
+  <div class="toolbar-separator"></div>
+
+  <div class="toolbar-group toolbar-actions">
+    <app-icon-button
+      icon="\u2302"
+      tooltip="Reset View (Home)"
+      (clicked)="onResetView()"
+    />
+    <app-icon-button
+      icon="\u2702"
+      tooltip="Toggle Clipping"
+      [active]="state.clipBoxEnabled()"
+      (clicked)="onToggleClipping()"
+    />
+    <app-icon-button
+      icon="\u2261"
+      tooltip="Performance HUD (F3)"
+      [active]="state.hudVisible()"
+      (clicked)="onToggleHud()"
+    />
+  </div>
+</div>

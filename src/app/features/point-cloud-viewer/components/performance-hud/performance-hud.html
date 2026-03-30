@@ -1,0 +1,48 @@
+@if (visible()) {
+  <div class="hud-overlay">
+    <div class="hud-title">Performance</div>
+    <div class="hud-row">
+      <span class="hud-label">FPS</span>
+      <span class="hud-value">{{ stats().fps.toFixed(0) }}</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label">Frame Time</span>
+      <span class="hud-value">{{ stats().frameTimeMs.toFixed(1) }} ms</span>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-row">
+      <span class="hud-label">Visible Nodes</span>
+      <span class="hud-value">{{ stats().visibleNodeCount }}</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label">Loaded Nodes</span>
+      <span class="hud-value">{{ stats().loadedNodeCount }}</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label">Resident Points</span>
+      <span class="hud-value">{{ formatCount(stats().totalResidentPoints) }}</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label">Budget Usage</span>
+      <span class="hud-value">{{ budgetUsagePercent() }}%</span>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-row">
+      <span class="hud-label">GPU Memory</span>
+      <span class="hud-value">{{ gpuMemFormatted() }}</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label">Active Requests</span>
+      <span class="hud-value">{{ stats().activeRequestCount }}</span>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-row">
+      <span class="hud-label">Camera</span>
+      <span class="hud-value">{{ cameraFormatted() }}</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label">Color Mode</span>
+      <span class="hud-value">{{ colorModeName() }}</span>
+    </div>
+  </div>
+}

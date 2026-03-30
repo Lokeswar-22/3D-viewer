@@ -1,0 +1,66 @@
+/// Panel and section transition animations.
+
+@keyframes panel-slide-in-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes panel-slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes panel-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes section-expand {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+@keyframes section-collapse {
+  from {
+    opacity: 1;
+    max-height: 500px;
+  }
+  to {
+    opacity: 0;
+    max-height: 0;
+  }
+}
+
+@mixin animate-panel-left {
+  animation: panel-slide-in-left var(--panel-transition) forwards;
+}
+
+@mixin animate-panel-right {
+  animation: panel-slide-in-right var(--panel-transition) forwards;
+}
+
+@mixin animate-fade-in {
+  animation: panel-fade-in var(--panel-transition) forwards;
+}

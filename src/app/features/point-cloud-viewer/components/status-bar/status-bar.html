@@ -1,0 +1,43 @@
+<div class="status-bar">
+  @if (state.isLoadingFile()) {
+    <span class="status-item status-loading">
+      <span class="status-value">{{ state.loadingMessage() }}</span>
+    </span>
+  } @else if (datasetService.error()) {
+    <span class="status-item status-error">
+      <span class="status-value">{{ datasetService.error() }}</span>
+    </span>
+  } @else {
+    <span class="status-item">
+      <span class="status-label">Dataset:</span>
+      <span class="status-value">{{ state.datasetName() || 'None' }}</span>
+    </span>
+
+    <span class="status-separator"></span>
+
+    <span class="status-item">
+      <span class="status-label">Points:</span>
+      <span class="status-value mono">{{ visiblePointsFormatted() }}</span>
+    </span>
+
+    <span class="status-separator"></span>
+
+    <span class="status-item">
+      <span class="status-label">Camera:</span>
+      <span class="status-value mono">{{ cameraFormatted() }}</span>
+    </span>
+
+    <span class="status-separator"></span>
+
+    <span class="status-item">
+      <span class="status-label">Mode:</span>
+      <span class="status-value">{{ colorModeName() }}</span>
+    </span>
+  }
+
+  <span class="status-spacer"></span>
+
+  <span class="status-item fps">
+    <span class="status-value mono">{{ fpsFormatted() }} FPS</span>
+  </span>
+</div>

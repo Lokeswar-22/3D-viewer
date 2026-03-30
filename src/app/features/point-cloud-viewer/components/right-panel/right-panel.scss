@@ -1,0 +1,140 @@
+@use '../../styles/mixins' as *;
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+
+.panel-container {
+  @include panel-base;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-left: 1px solid var(--border-default);
+}
+
+.panel-header {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-muted);
+  flex-shrink: 0;
+}
+
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  @include custom-scrollbar;
+}
+
+// Picked point property grid
+.property-grid {
+  padding: var(--space-1) 0;
+}
+
+.prop-row {
+  @include control-row;
+  padding: 2px var(--space-3);
+}
+
+.prop-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  min-width: 60px;
+}
+
+.prop-value {
+  @include mono-value;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: right;
+}
+
+.color-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid var(--border-default);
+  flex-shrink: 0;
+}
+
+.empty-state {
+  padding: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  text-align: center;
+}
+
+// Clipping controls
+.clip-section {
+  padding: var(--space-1) 0;
+}
+
+.clip-group-label {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.xyz-row {
+  display: flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  gap: var(--space-1);
+}
+
+.xyz-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  width: 12px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.xyz-input {
+  flex: 1;
+  background: var(--interactive-default);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: 3px;
+  padding: 2px var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  outline: none;
+  min-width: 0;
+
+  &:focus {
+    border-color: var(--accent-blue);
+  }
+
+  // Hide number input spinners
+  -moz-appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+.reset-row {
+  display: flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  gap: var(--space-2);
+}
+
+.reset-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  cursor: default;
+}

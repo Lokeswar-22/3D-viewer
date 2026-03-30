@@ -1,0 +1,107 @@
+<div class="panel-container">
+  <div class="panel-header">Inspector</div>
+
+  <div class="panel-content">
+    <app-collapsible-section title="Picked Point">
+      @if (hasPickedPoint()) {
+        <div class="property-grid">
+          @if (pickedPosition(); as pos) {
+            <div class="prop-row">
+              <span class="prop-label">X</span>
+              <span class="prop-value">{{ pos.x }}</span>
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Y</span>
+              <span class="prop-value">{{ pos.y }}</span>
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Z</span>
+              <span class="prop-value">{{ pos.z }}</span>
+            </div>
+          }
+          @if (pickedColor(); as color) {
+            <div class="prop-row">
+              <span class="prop-label">Color</span>
+              <span class="prop-value">
+                <span class="color-swatch" [style.background]="color"></span>
+                {{ color }}
+              </span>
+            </div>
+          }
+          @if (state.pickedPoint()?.intensity != null) {
+            <div class="prop-row">
+              <span class="prop-label">Intensity</span>
+              <span class="prop-value">{{ state.pickedPoint()!.intensity }}</span>
+            </div>
+          }
+          @if (state.pickedPoint()?.classification != null) {
+            <div class="prop-row">
+              <span class="prop-label">Class</span>
+              <span class="prop-value">{{ state.pickedPoint()!.classification }}</span>
+            </div>
+          }
+          @if (state.pickedPoint()?.nodeKey) {
+            <div class="prop-row">
+              <span class="prop-label">Node</span>
+              <span class="prop-value">{{ state.pickedPoint()!.nodeKey }}</span>
+            </div>
+          }
+          @if (state.pickedPoint()?.pointIndex != null) {
+            <div class="prop-row">
+              <span class="prop-label">Index</span>
+              <span class="prop-value">{{ state.pickedPoint()!.pointIndex }}</span>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">Click a point to inspect</div>
+      }
+    </app-collapsible-section>
+
+    <app-collapsible-section title="Clipping">
+      <app-toggle-switch
+        label="Enable Clip Box"
+        [(checked)]="state.clipBoxEnabled"
+      />
+
+      @if (state.clipBoxEnabled()) {
+        <div class="clip-section">
+          <div class="clip-group-label">Min</div>
+          <div class="xyz-row">
+            <label class="xyz-label">X</label>
+            <input type="number" class="xyz-input" [value]="state.clipBoxMin()[0]" (input)="onClipBoxMinChange(0, $event)" />
+            <label class="xyz-label">Y</label>
+            <input type="number" class="xyz-input" [value]="state.clipBoxMin()[1]" (input)="onClipBoxMinChange(1, $event)" />
+            <label class="xyz-label">Z</label>
+            <input type="number" class="xyz-input" [value]="state.clipBoxMin()[2]" (input)="onClipBoxMinChange(2, $event)" />
+          </div>
+
+          <div class="clip-group-label">Max</div>
+          <div class="xyz-row">
+            <label class="xyz-label">X</label>
+            <input type="number" class="xyz-input" [value]="state.clipBoxMax()[0]" (input)="onClipBoxMaxChange(0, $event)" />
+            <label class="xyz-label">Y</label>
+            <input type="number" class="xyz-input" [value]="state.clipBoxMax()[1]" (input)="onClipBoxMaxChange(1, $event)" />
+            <label class="xyz-label">Z</label>
+            <input type="number" class="xyz-input" [value]="state.clipBoxMax()[2]" (input)="onClipBoxMaxChange(2, $event)" />
+          </div>
+
+          <app-dropdown-select
+            label="Mode"
+            [options]="clipModeOptions"
+            [(value)]="state.clipBoxMode"
+          />
+        </div>
+      }
+
+      <div class="reset-row">
+        <app-icon-button
+          icon="\u21BA"
+          tooltip="Reset Clipping"
+          (clicked)="onResetClipping()"
+        />
+        <span class="reset-label">Reset Clipping</span>
+      </div>
+    </app-collapsible-section>
+  </div>
+</div>
